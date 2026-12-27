@@ -1,0 +1,238 @@
+:root {
+  --bg-1: #fff8f0;
+  --bg-2: #f3e3d3;
+  --card: rgba(255, 252, 247, 0.92);
+  --border: #d8bca0;
+  --ink: #38231a;
+  --ink-soft: #6f4e3c;
+  --accent: #be123c;
+  --accent-soft: #fda4af;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 10%, #fffdf9 0%, var(--bg-1) 50%, var(--bg-2) 100%);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: softFade 0.6s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes softFade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calm-card {
+  width: 100%;
+  padding: 2.5rem 2.2rem;
+  border-radius: 26px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 22px 54px rgba(56, 35, 26, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.calm-card.center {
+  text-align: center;
+}
+
+.intro-card {
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.cine-line {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5.5vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  min-height: 4.5rem;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.cine-line.fade-out {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.serif-title {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
+
+.big-joy {
+  color: var(--accent);
+}
+
+.confess-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.8rem;
+  font-size: 1.03rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.confess-line {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: softFade 0.55s ease forwards;
+}
+
+.body-copy {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 1.6rem;
+}
+
+.joy-copy {
+  color: var(--ink);
+}
+
+.subtle {
+  font-style: italic;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.btn-primary {
+  padding: 0.88rem 1.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: linear-gradient(135deg, #e11d48, #9f1239);
+  color: #fffaf5;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(190, 18, 60, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(190, 18, 60, 0.35);
+}
+
+.btn-ghost {
+  padding: 0.88rem 1.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fffdf9;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: #f5ebe0;
+}
+
+.feedback-pill {
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.roast-pill {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #78350f;
+}
+
+/* Runaway YES Button Container */
+.q2-btn-wrap {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+#q2-yes-btn.running {
+  position: fixed;
+  z-index: 60;
+  transition: left 0.22s ease, top 0.22s ease;
+}
+
+@media (max-width: 560px) {
+  .calm-card {
+    padding: 2rem 1.35rem;
+  }
+}
