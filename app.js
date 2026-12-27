@@ -4,8 +4,7 @@
    ============================================ */
 
 // 👇 Replace with your free key from web3forms.com so you get an instant email!
-const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
-
+const WEB3FORMS_ACCESS_KEY = "04d3486c-d41a-4729-8ee5-e9974b80752c";
 async function notifyCipher(choiceLabel) {
   if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_")) return;
   try {
