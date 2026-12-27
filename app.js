@@ -1,10 +1,10 @@
 /* ============================================
    HAPPY NEW YEAR CATERPILLAR — 2027 CONFESSION
-   Silent Web3Forms Alert for YES / NO
+   Midnight Velvet Theme + Click-Only Runaway Button
    ============================================ */
 
-// 👇 Replace with your free key from web3forms.com so you get an instant email!
 const WEB3FORMS_ACCESS_KEY = "04d3486c-d41a-4729-8ee5-e9974b80752c";
+
 async function notifyCipher(choiceLabel) {
   if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("YOUR_")) return;
   try {
@@ -18,7 +18,7 @@ async function notifyCipher(choiceLabel) {
       }),
     });
   } catch {
-    // Keep it completely silent for the visitor
+    // Silent for visitor
   }
 }
 
@@ -38,35 +38,62 @@ function showStage(key) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ---------- Stage 1: Video-Style Calm Intro ----------
-const INTRO_LINES = [
-  "Happy happy New Year, caterpillar... ✨",
-  "It's 2027...",
-  "So let's say — 67 cause it's 2027, darling hehe 🥂",
-  "Wishes toh ho gayi...",
+// ---------- Stage 1: User-Paced New Year 2027 Intro ----------
+const INTRO_SLIDES = [
+  {
+    line: "Happy happy New Year, caterpillar... ✨",
+    sub: "Ek naya saal, naye sapne, aur thoda aur chaos saath mein.",
+  },
+  {
+    line: "It's finally 2027 🥂",
+    sub: "So let's say — 67 cause it's 2027, darling hehe.",
+  },
+  {
+    line: "Wishes toh ho gayi...",
+    sub: "Ab ek chhoti si sachchi baat sunne ka time hai.",
+  },
 ];
 
 const introText = document.getElementById("intro-text");
-const introControls = document.getElementById("intro-controls");
+const introSub = document.getElementById("intro-sub");
+const introDots = document.getElementById("intro-dots");
+const introNextBtn = document.getElementById("intro-next-btn");
+const toConfessionBtn = document.getElementById("to-confession-btn");
 let introIdx = 0;
 
-function playIntro() {
-  introText.textContent = INTRO_LINES[introIdx];
-  introText.classList.remove("fade-out");
-
-  if (introIdx < INTRO_LINES.length - 1) {
-    setTimeout(() => {
-      introText.classList.add("fade-out");
-      setTimeout(() => {
-        introIdx++;
-        playIntro();
-      }, 650);
-    }, 2200);
-  } else {
-    setTimeout(() => introControls.classList.remove("hidden"), 700);
-  }
+function renderIntroDots() {
+  introDots.innerHTML = INTRO_SLIDES.map(
+    (_, i) => `<span class="intro-dot ${i === introIdx ? "active" : ""}"></span>`
+  ).join("");
 }
-playIntro();
+
+function renderIntroSlide() {
+  introText.classList.add("cine-fade");
+  introSub.classList.add("cine-fade");
+  setTimeout(() => {
+    introText.textContent = INTRO_SLIDES[introIdx].line;
+    introSub.textContent = INTRO_SLIDES[introIdx].sub;
+    introText.classList.remove("cine-fade");
+    introSub.classList.remove("cine-fade");
+    renderIntroDots();
+
+    if (introIdx === INTRO_SLIDES.length - 1) {
+      introNextBtn.classList.add("hidden");
+      toConfessionBtn.classList.remove("hidden");
+    }
+  }, 220);
+}
+
+renderIntroSlide();
+setTimeout(() => launchFireworks(4), 450);
+
+introNextBtn.addEventListener("click", () => {
+  if (introIdx < INTRO_SLIDES.length - 1) {
+    introIdx++;
+    renderIntroSlide();
+    if (introIdx === 1) launchFireworks(5);
+  }
+});
 
 // ---------- Stage 2: Animated Confession ----------
 const CONFESS_LINES = [
@@ -77,7 +104,7 @@ const CONFESS_LINES = [
   "<strong>Ohh my belovedd... say say say, Yes or No?</strong>",
 ];
 
-document.getElementById("to-confession-btn").addEventListener("click", () => {
+toConfessionBtn.addEventListener("click", () => {
   showStage("confess");
   const container = document.getElementById("confess-lines");
   container.innerHTML = "";
@@ -92,11 +119,10 @@ document.getElementById("to-confession-btn").addEventListener("click", () => {
           document.getElementById("confess-actions").classList.remove("hidden");
         }, 450);
       }
-    }, idx * 1150);
+    }, idx * 950);
   });
 });
 
-// Main YES / NO (sends silent email to Cipher!)
 document.getElementById("main-yes-btn").addEventListener("click", () => {
   notifyCipher("YES 💖");
   showStage("yes");
@@ -123,14 +149,13 @@ document.getElementById("q1-no-btn").addEventListener("click", () => {
 });
 
 document.getElementById("q1-yes-btn").addEventListener("click", () => {
-  q1Feedback.textContent =
-    "Ohh terii yess! Tu pakka na, sure hai? Obviously hoga — mere sath jo hai! 😌💖";
+  q1Feedback.textContent = "Ohh terii yess! Tu pakka na, sure hai? Obviously hoga — mere sath jo hai! 😌💖";
   q1Feedback.classList.remove("hidden");
   q1Buttons.classList.add("hidden");
   toQ2Btn.classList.remove("hidden");
 });
 
-// ---------- Stage 4: Quiz Q2 (Runaway YES Button — 3 safe jumps, then clickable!) ----------
+// ---------- Stage 4: Quiz Q2 (Moves ONLY ON CLICK, 3 safe jumps!) ----------
 toQ2Btn.addEventListener("click", () => {
   showStage("q2");
 });
@@ -141,41 +166,32 @@ const q2DoneBox = document.getElementById("q2-done-box");
 let dodgeCount = 0;
 
 function moveButtonInsideViewport() {
-  const pad = 20;
+  const pad = 24;
   const rect = q2YesBtn.getBoundingClientRect();
   const maxX = Math.max(pad, window.innerWidth - rect.width - pad);
   const maxY = Math.max(pad, window.innerHeight - rect.height - pad);
   const x = Math.floor(Math.random() * (maxX - pad)) + pad;
   const y = Math.floor(Math.random() * (maxY - pad)) + pad;
+
   q2YesBtn.classList.add("running");
   q2YesBtn.style.left = `${x}px`;
   q2YesBtn.style.top = `${y}px`;
 }
 
-function handleQ2Attempt(e) {
+q2YesBtn.addEventListener("click", (e) => {
   if (dodgeCount < 3) {
     e.preventDefault();
     dodgeCount++;
     moveButtonInsideViewport();
     const hints = [
-      "Arre arree, itni jaldi? 👀",
+      "Arre arree, itni jaldi? Phir se click kar! 👀",
       "Pakad ke dikha! 😂",
-      "Ek aur try... almost there!",
+      "Ek aakhiri try... almost there!",
     ];
     q2Hint.textContent = hints[dodgeCount - 1] || "";
-    return false;
-  }
-}
-
-q2YesBtn.addEventListener("pointerenter", (e) => {
-  if (dodgeCount < 3) handleQ2Attempt(e);
-});
-
-q2YesBtn.addEventListener("click", (e) => {
-  if (dodgeCount < 3) {
-    handleQ2Attempt(e);
     return;
   }
+
   q2YesBtn.classList.add("hidden");
   q2Hint.classList.add("hidden");
   q2DoneBox.classList.remove("hidden");
@@ -184,6 +200,51 @@ q2YesBtn.addEventListener("click", (e) => {
 
 document.getElementById("final-boom-btn").addEventListener("click", () => launchFireworks(9));
 
+// ---------- Twinkling Starfield & Floating Gold Dust ----------
+(function initStarfield() {
+  const canvas = document.getElementById("bg-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let w, h, stars = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    stars = Array.from({ length: Math.min(95, Math.floor((w * h) / 14000)) }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.6 + 0.4,
+      a: Math.random(),
+      da: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+      vy: -(Math.random() * 0.14 + 0.04),
+      gold: Math.random() < 0.38,
+    }));
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    stars.forEach((s) => {
+      s.a += s.da;
+      if (s.a <= 0.12 || s.a >= 1) s.da *= -1;
+      s.y += s.vy;
+      if (s.y < -4) {
+        s.y = h + 4;
+        s.x = Math.random() * w;
+      }
+      ctx.globalAlpha = Math.max(0.08, Math.min(1, s.a));
+      ctx.fillStyle = s.gold ? "#f0c97e" : "#fdf6ec";
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  tick();
+})();
+
 // ---------- Fireworks ----------
 function launchFireworks(bursts = 7) {
   const canvas = document.getElementById("fx-canvas");
@@ -191,21 +252,22 @@ function launchFireworks(bursts = 7) {
   const ctx = canvas.getContext("2d");
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const colors = ["#e11d48", "#fb7185", "#f59e0b", "#fbbf24", "#c084fc", "#f43f5e"];
+
+  const colors = ["#f0c97e", "#fda4af", "#e11d48", "#fef3c7", "#c084fc", "#fb7185"];
   let particles = [];
 
   function spawn() {
     const cx = Math.random() * canvas.width * 0.7 + canvas.width * 0.15;
-    const cy = Math.random() * canvas.height * 0.5 + canvas.height * 0.15;
-    for (let i = 0; i < 36; i++) {
-      const a = (Math.PI * 2 * i) / 36;
-      const sp = Math.random() * 5 + 2;
+    const cy = Math.random() * canvas.height * 0.48 + canvas.height * 0.12;
+    for (let i = 0; i < 38; i++) {
+      const a = (Math.PI * 2 * i) / 38;
+      const sp = Math.random() * 5.2 + 2;
       particles.push({
         x: cx,
         y: cy,
         vx: Math.cos(a) * sp,
         vy: Math.sin(a) * sp,
-        r: Math.random() * 4 + 2,
+        r: Math.random() * 3.4 + 1.5,
         c: colors[Math.floor(Math.random() * colors.length)],
         al: 1,
       });
@@ -220,8 +282,8 @@ function launchFireworks(bursts = 7) {
     particles.forEach((p) => {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.07;
-      p.al -= 0.014;
+      p.vy += 0.065;
+      p.al -= 0.013;
       ctx.globalAlpha = Math.max(0, p.al);
       ctx.fillStyle = p.c;
       ctx.beginPath();
