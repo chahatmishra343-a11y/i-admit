@@ -6,32 +6,37 @@
   <title>Happy New Year, Caterpillar — 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <canvas id="bg-canvas"></canvas>
   <canvas id="fx-canvas"></canvas>
 
   <main class="shell">
-    <!-- STAGE 1: CINEMATIC VIDEO-STYLE INTRO -->
-    <section id="intro-stage" class="stage active">
-      <div class="calm-card intro-card">
-        <p class="eyebrow">A LITTLE 2027 FILM · FOR CATERPILLAR</p>
+    <!-- STAGE 1: NEW YEAR 2027 CELEBRATION (NO RUSHING!) -->
+    <section id="intro-stage" class="stage">
+      <div class="glass-card intro-card">
+        <p class="eyebrow">MIDNIGHT EDITION · FOR CATERPILLAR</p>
+        <div class="year-badge">2027</div>
         <div id="intro-text" class="cine-line"></div>
-        <div id="intro-controls" class="controls hidden">
-          <button id="to-confession-btn" class="btn-primary">Ek baat suno... →</button>
+        <p id="intro-sub" class="cine-sub"></p>
+        <div class="intro-dots" id="intro-dots"></div>
+        <div class="btn-row">
+          <button id="intro-next-btn" class="btn-gold">Next ✨</button>
+          <button id="to-confession-btn" class="btn-rose hidden">Ek baat suno... →</button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 2: THE CONFESSION (YES / NO -> SILENT EMAIL ALERT!) -->
+    <!-- STAGE 2: THE CONFESSION (YES / NO -> SILENT EMAIL ALERT) -->
     <section id="confess-stage" class="stage hidden">
-      <div class="calm-card">
+      <div class="glass-card">
         <p class="eyebrow">PURE HOSH ME · NO SCRIPT</p>
         <h2 class="serif-title">Ab ek baat sun, bacche...</h2>
         <div id="confess-lines" class="confess-lines"></div>
         <div id="confess-actions" class="btn-row hidden">
-          <button id="main-yes-btn" class="btn-primary">YESSS 💖</button>
+          <button id="main-yes-btn" class="btn-rose">YESSS 💖</button>
           <button id="main-no-btn" class="btn-ghost">No</button>
         </div>
       </div>
@@ -39,61 +44,53 @@
 
     <!-- STAGE 2B: IF NO (Soft & Respectful) -->
     <section id="no-stage" class="stage hidden">
-      <div class="calm-card center">
+      <div class="glass-card center">
         <p class="eyebrow">ALL GOOD, ALWAYS</p>
         <h2 class="serif-title">It's fine buddy, take caree 🤍</h2>
-        <p class="body-copy">
-          Koi pressure nahi hai, bilkul chill raho. Happy New Year 2027 — hamesha khush rehna aur apna dhyan rakhna! ✨
-        </p>
+        <p class="body-copy">Koi pressure nahi hai, bilkul chill raho. Happy New Year 2027 — hamesha khush rehna aur apna dhyan rakhna! ✨</p>
       </div>
     </section>
 
     <!-- STAGE 2C: IF YES (Jolly Jolly Celebration!) -->
     <section id="yes-stage" class="stage hidden">
-      <div class="calm-card center">
+      <div class="glass-card center">
         <p class="eyebrow">OFFICIAL · 2027</p>
         <h2 class="serif-title big-joy">YEAAA YEAA!! 🎉💖</h2>
         <p class="body-copy joy-copy">
           I am so happy! Jolly jollyy happy happyy yeaa kire yeaa!<br />
           <strong>Tu toh apna saathi ban gaye be hehe! 🥰✨</strong>
         </p>
-        <button id="start-quiz-btn" class="btn-primary">Ab chhota sa quiz! →</button>
+        <button id="start-quiz-btn" class="btn-gold">Ab chhota sa quiz! →</button>
       </div>
     </section>
 
     <!-- STAGE 3: QUIZ Q1 (Waah Shampy Waah!) -->
     <section id="quiz1-stage" class="stage hidden">
-      <div class="calm-card center">
+      <div class="glass-card center">
         <p class="eyebrow">QUIZ · 1 OF 2</p>
         <h2 class="serif-title">Tu pakka na mereko pasand karta hai? 👀</h2>
         <div id="q1-feedback" class="feedback-pill hidden"></div>
         <div id="q1-buttons" class="btn-row">
-          <button id="q1-yes-btn" class="btn-primary">Haan, pakka! 😌</button>
+          <button id="q1-yes-btn" class="btn-rose">Haan, pakka! 😌</button>
           <button id="q1-no-btn" class="btn-ghost">No</button>
         </div>
-        <button id="to-q2-btn" class="btn-primary hidden">Next Question →</button>
+        <button id="to-q2-btn" class="btn-gold hidden">Next Question →</button>
       </div>
     </section>
 
-    <!-- STAGE 4: QUIZ Q2 (Runaway YES button — 3 jumps inside screen, then clickable!) -->
+    <!-- STAGE 4: QUIZ Q2 (Runaway YES button — moves ONLY ON CLICK, 3 times) -->
     <section id="quiz2-stage" class="stage hidden">
-      <div class="calm-card center">
+      <div class="glass-card center">
         <p class="eyebrow">QUIZ · 2 OF 2</p>
         <h2 class="serif-title">Wanna book me for marriage after 5–6 years, bacche? 💍</h2>
-        <p id="q2-hint" class="body-copy subtle">
-          Soch samajh ke click karna hehe...
-        </p>
-        <div id="q2-done-box" class="hidden">
-          <p class="feedback-pill roast-pill">
-            Dekho dekho — umar baccho wali, harkat budho wali! Hein ji hein?! 😂💀
-          </p>
-          <button id="final-boom-btn" class="btn-primary">Pop 2027 Fireworks 🎆</button>
+        <p id="q2-hint" class="body-copy subtle">Soch samajh ke click karna hehe...</p>
+        <div id="q2-btn-wrap" class="q2-btn-wrap">
+          <button id="q2-yes-btn" class="btn-rose">Yes, book kar lo! 💍</button>
         </div>
-      </div>
-
-      <!-- Floating Runaway YES Button (stays strictly inside viewport!) -->
-      <div id="q2-btn-wrap" class="q2-btn-wrap">
-        <button id="q2-yes-btn" class="btn-primary">Yes, book kar lo! 💍</button>
+        <div id="q2-done-box" class="hidden">
+          <p class="feedback-pill roast-pill">Dekho dekho — umar baccho wali, harkat budho wali! Hein ji hein?! 😂💀</p>
+          <button id="final-boom-btn" class="btn-gold">Pop 2027 Fireworks 🎆</button>
+        </div>
       </div>
     </section>
   </main>
